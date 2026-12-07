@@ -4,9 +4,12 @@ import time
 from pathlib import Path
 
 SSH_BASE_OPTS = [
-    "-o", "StrictHostKeyChecking=no",
-    "-o", "UserKnownHostsFile=/dev/null",
-    "-o", "LogLevel=ERROR",
+    "-o",
+    "StrictHostKeyChecking=no",
+    "-o",
+    "UserKnownHostsFile=/dev/null",
+    "-o",
+    "LogLevel=ERROR",
 ]
 
 
@@ -18,11 +21,16 @@ def find_free_port() -> int:
 
 def ssh_check_command(ip: str, key_path: Path) -> list[str]:
     return [
-        "ssh", *SSH_BASE_OPTS,
-        "-o", "BatchMode=yes",
-        "-o", "ConnectTimeout=5",
-        "-i", str(key_path),
-        f"root@{ip}", "true",
+        "ssh",
+        *SSH_BASE_OPTS,
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "-i",
+        str(key_path),
+        f"root@{ip}",
+        "true",
     ]
 
 
@@ -30,7 +38,7 @@ def wait_for_ssh(ip: str, key_path: Path, timeout: float = 180.0) -> None:
     cmd = ssh_check_command(ip, key_path)
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
-        if subprocess.run(cmd, capture_output=True).returncode == 0:
+        if subprocess.run(cmd, capture_output=True, check=False).returncode == 0:
             return
         time.sleep(3)
     raise TimeoutError(f"ssh to {ip} not reachable within {timeout:.0f}s")
@@ -38,18 +46,26 @@ def wait_for_ssh(ip: str, key_path: Path, timeout: float = 180.0) -> None:
 
 def tunnel_command(ip: str, key_path: Path, port: int) -> list[str]:
     return [
-        "ssh", *SSH_BASE_OPTS,
-        "-o", "ExitOnForwardFailure=yes",
-        "-o", "ServerAliveInterval=30",
-        "-o", "ServerAliveCountMax=3",
+        "ssh",
+        *SSH_BASE_OPTS,
+        "-o",
+        "ExitOnForwardFailure=yes",
+        "-o",
+        "ServerAliveInterval=30",
+        "-o",
+        "ServerAliveCountMax=3",
         "-N",
-        "-D", f"127.0.0.1:{port}",
-        "-i", str(key_path),
+        "-D",
+        f"127.0.0.1:{port}",
+        "-i",
+        str(key_path),
         f"root@{ip}",
     ]
 
 
-def wait_for_port(port: int, proc: subprocess.Popen | None = None, timeout: float = 30.0) -> None:
+def wait_for_port(
+    port: int, proc: subprocess.Popen | None = None, timeout: float = 30.0
+) -> None:
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         if proc is not None and proc.poll() is not None:

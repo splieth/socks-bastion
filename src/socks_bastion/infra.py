@@ -1,5 +1,5 @@
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 
 import pulumi
 import pulumi_hcloud as hcloud
@@ -12,7 +12,9 @@ class BastionResources:
     server: hcloud.Server
 
 
-def build(public_key: str, server_type: str, image: str, location: str) -> BastionResources:
+def build(
+    public_key: str, server_type: str, image: str, location: str
+) -> BastionResources:
     ssh_key = hcloud.SshKey("bastion-key", public_key=public_key)
     firewall = hcloud.Firewall(
         "bastion-firewall",
@@ -36,7 +38,9 @@ def build(public_key: str, server_type: str, image: str, location: str) -> Basti
     return BastionResources(ssh_key=ssh_key, firewall=firewall, server=server)
 
 
-def make_program(public_key: str, server_type: str, image: str, location: str) -> Callable[[], None]:
+def make_program(
+    public_key: str, server_type: str, image: str, location: str
+) -> Callable[[], None]:
     def program() -> None:
         resources = build(public_key, server_type, image, location)
         pulumi.export("ipv4", resources.server.ipv4_address)

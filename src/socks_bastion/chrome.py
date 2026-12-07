@@ -8,7 +8,12 @@ DARWIN_PATHS = [
     Path.home() / "Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
     Path("/Applications/Chromium.app/Contents/MacOS/Chromium"),
 ]
-LINUX_BINARIES = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser"]
+LINUX_BINARIES = [
+    "google-chrome",
+    "google-chrome-stable",
+    "chromium",
+    "chromium-browser",
+]
 
 
 def find_chrome(platform: str = sys.platform) -> str:

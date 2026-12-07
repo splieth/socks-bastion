@@ -17,7 +17,11 @@ class _Mocks(pulumi.runtime.Mocks):
         outputs = dict(args.inputs)
         if args.typ == "hcloud:index/server:Server":
             outputs["ipv4Address"] = "203.0.113.10"
-        CREATED[args.name] = {"typ": args.typ, "inputs": dict(args.inputs), "id": resource_id}
+        CREATED[args.name] = {
+            "typ": args.typ,
+            "inputs": dict(args.inputs),
+            "id": resource_id,
+        }
         return [resource_id, outputs]
 
     def call(self, args: pulumi.runtime.MockCallArgs):
