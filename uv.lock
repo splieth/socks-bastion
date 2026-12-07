@@ -415,15 +415,6 @@ wheels = [
 ]
 
 [[package]]
-name = "parver"
-version = "1.0.1.post0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/9a/63/fe1b2d9f19ce47e4a0da6d33ea19a20d7bd1632da432d8e32b20724c741a/parver-1.0.1.post0.tar.gz", hash = "sha256:1bfb9c3f13d5daccaa10eb605679b5dbd4bf2e15b4f5fa1bdf178c5c3f065a2c", size = 105980, upload-time = "2026-07-30T12:32:19.754Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/8b/ad/92776e7199caee67944945fb2c3988443060d318782d8c25d9bb9f8d235d/parver-1.0.1.post0-py3-none-any.whl", hash = "sha256:81f5cbe349da9939749ece40b70ef97b94a346f750750ed49f3ebbf1a40f1195", size = 20853, upload-time = "2026-07-30T12:32:18.289Z" },
-]
-
-[[package]]
 name = "pluggy"
 version = "1.6.0"
 source = { registry = "https://pypi.org/simple" }
@@ -449,7 +440,7 @@ wheels = [
 
 [[package]]
 name = "pulumi"
-version = "3.260.0"
+version = "3.279.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "debugpy" },
@@ -466,21 +457,21 @@ dependencies = [
     { name = "typing-extensions" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ee/4b/707972bca61e13db2dc75a7c3b2b2084e1a22176c6ad38f37167d6d2b83d/pulumi-3.260.0-py3-none-any.whl", hash = "sha256:7f9e02e61fccb8fac2fb7df7d691e10456470bfd56d9c65906c4f20ed23810fd", size = 421823, upload-time = "2026-08-28T11:07:08.024Z" },
+    { url = "https://files.pythonhosted.org/packages/d8/13/b9799620cd504b0a12c8a1bb1fc707d42800389615f75da469128d4a2f04/pulumi-3.279.0-py3-none-any.whl", hash = "sha256:ff82c194bd293bac5e8eb7f22a5d492d676b97564062310e0454ba034ce46296", size = 470704, upload-time = "2026-12-02T13:25:52.976Z" },
 ]
 
 [[package]]
 name = "pulumi-hcloud"
-version = "1.41.0"
+version = "1.44.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "parver" },
+    { name = "packaging" },
     { name = "pulumi" },
     { name = "semver" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d5/93/984b4f273079a0ec1f7a030041cd8468f29e9ab83bfe8fd1db98e700645d/pulumi_hcloud-1.41.0.tar.gz", hash = "sha256:4a90f286a96c5606aab917185cdfc948161b09c9985463dba6ffa3ddf34fcddb", size = 109001, upload-time = "2026-07-29T04:36:32.553Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/26/e0/46451e54e1cdb653a18c74e13f1e3beb44b024045e2afb4ad477de91cffa/pulumi_hcloud-1.44.0.tar.gz", hash = "sha256:35a14773668683c89fab3012047455c56ded3ab7ec796a3c087b684ff41179b3", size = 119954, upload-time = "2026-12-03T03:48:16.897Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/06/b6/01d2def75aeee3d964b6c14d61a91e0c9d201b83be379bcf9efe85a86dfd/pulumi_hcloud-1.41.0-py3-none-any.whl", hash = "sha256:d184197469c3f6e1364b276abe9f858475fa0e670df5fcf73dbf3271997bc6ce", size = 203666, upload-time = "2026-07-29T04:36:31.091Z" },
+    { url = "https://files.pythonhosted.org/packages/12/de/3f0144b56a2bbd8134024ba767027ddf3a72626b9774d4549a1f76e8d775/pulumi_hcloud-1.44.0-py3-none-any.whl", hash = "sha256:93402752ab04e70ff87bda56ae92148c7e43629f43377443b296138f043fd47d", size = 224513, upload-time = "2026-12-03T03:48:15.542Z" },
 ]
 
 [[package]]
@@ -503,7 +494,7 @@ wheels = [
 
 [[package]]
 name = "pytest"
-version = "9.1.1"
+version = "9.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "colorama", marker = "sys_platform == 'win32'" },
@@ -512,9 +503,9 @@ dependencies = [
     { name = "pluggy" },
     { name = "pygments" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e4/47/b9efed96c114afcfa3c9d3fe98a76a1d14c74a9e266d397cf6eb64be5e01/pytest-9.1.1.tar.gz", hash = "sha256:1088fbde8f2b49d95a549a195707afa7a76a3ce9bcadc26b6d71f0ffda5fe313", size = 1636369, upload-time = "2026-06-19T10:58:32.857Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/79/42/bb4641652e58dedeac2ec51abc1f8cae4fee4ec63899a0999016229a0f2a/pytest-9.2.0.tar.gz", hash = "sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b", size = 1797555, upload-time = "2026-10-27T21:30:20.728Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/24/25/1de2678b631f5a49215c6c96fff41ba892b0a34df68d6d80292b1b48aa7f/pytest-9.1.1-py3-none-any.whl", hash = "sha256:37a86b45efb9a47a61a36449063e8e18d0cab3161329fc099eb21783169c4f0c", size = 386536, upload-time = "2026-06-19T10:58:31.347Z" },
+    { url = "https://files.pythonhosted.org/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl", hash = "sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588", size = 411776, upload-time = "2026-10-27T21:30:19.131Z" },
 ]
 
 [[package]]
