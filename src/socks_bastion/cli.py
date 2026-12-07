@@ -53,10 +53,15 @@ def _destroy_with_retry(stack) -> int:
             stack_mod.destroy(stack)
             print("bastion destroyed")
             return 0
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - retry whatever went wrong
             print(f"destroy attempt {attempt} failed: {exc}", file=sys.stderr)
-    print("DESTROY FAILED - the server may still be running and billing.", file=sys.stderr)
-    print("Run 'socks-bastion destroy' or delete it in the Hetzner console.", file=sys.stderr)
+    print(
+        "DESTROY FAILED - the server may still be running and billing.", file=sys.stderr
+    )
+    print(
+        "Run 'socks-bastion destroy' or delete it in the Hetzner console.",
+        file=sys.stderr,
+    )
     return 1
 
 
@@ -64,7 +69,9 @@ def _check_server_type(token: str, args: argparse.Namespace) -> bool:
     try:
         available = hetzner.available_server_types(token, args.location)
     except (OSError, ValueError, KeyError) as exc:
-        print(f"warning: could not check available server types: {exc}", file=sys.stderr)
+        print(
+            f"warning: could not check available server types: {exc}", file=sys.stderr
+        )
         return True
     if args.server_type in available:
         return True
@@ -94,11 +101,15 @@ def cmd_run(args: argparse.Namespace) -> int:
     tunnel_proc = None
     stack = None
     exit_code = 0
-    with tempfile.TemporaryDirectory(prefix="socks-bastion-", ignore_cleanup_errors=True) as tmp:
+    with tempfile.TemporaryDirectory(
+        prefix="socks-bastion-", ignore_cleanup_errors=True
+    ) as tmp:
         tmp_path = Path(tmp)
         try:
             key_path, public_key = keys.generate_keypair(tmp_path)
-            program = make_program(public_key, args.server_type, args.image, args.location)
+            program = make_program(
+                public_key, args.server_type, args.image, args.location
+            )
             stack = stack_mod.create_stack(program)
             print("provisioning bastion ...")
             ip = stack_mod.provision(stack)

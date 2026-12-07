@@ -50,10 +50,16 @@ def wired(monkeypatch):
         cli.hetzner, "available_server_types", lambda token, location: ["cax11", "cx23"]
     )
     monkeypatch.setattr(cli.chrome, "find_chrome", lambda: "/fake/chrome")
-    monkeypatch.setattr(cli.chrome, "launch", lambda binary, profile_dir, port: state.chrome)
+    monkeypatch.setattr(
+        cli.chrome, "launch", lambda binary, profile_dir, port: state.chrome
+    )
     monkeypatch.setattr(cli.tunnel, "find_free_port", lambda: 1080)
-    monkeypatch.setattr(cli.tunnel, "wait_for_ssh", lambda ip, key_path, timeout=180.0: None)
-    monkeypatch.setattr(cli.tunnel, "open_tunnel", lambda ip, key_path, port: state.tunnel)
+    monkeypatch.setattr(
+        cli.tunnel, "wait_for_ssh", lambda ip, key_path, timeout=180.0: None
+    )
+    monkeypatch.setattr(
+        cli.tunnel, "open_tunnel", lambda ip, key_path, port: state.tunnel
+    )
     monkeypatch.setattr(
         cli.keys,
         "generate_keypair",
@@ -162,7 +168,9 @@ def test_catalog_check_failure_does_not_block(wired, monkeypatch, capsys):
 
 
 def test_pulumi_command_error_is_concise(wired, capsys):
-    wired.provision_error = cli.CommandError(SimpleNamespace(code=1, stdout="boom", stderr=""))
+    wired.provision_error = cli.CommandError(
+        SimpleNamespace(code=1, stdout="boom", stderr="")
+    )
     code = cli.cmd_run(run_args())
     assert code == 1
     assert wired.destroy_calls == [wired.stack]

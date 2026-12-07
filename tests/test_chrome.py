@@ -12,7 +12,9 @@ def test_find_chrome_darwin(tmp_path, monkeypatch):
 
 def test_find_chrome_linux(monkeypatch):
     monkeypatch.setattr(
-        chrome.shutil, "which", lambda name: "/usr/bin/chromium" if name == "chromium" else None
+        chrome.shutil,
+        "which",
+        lambda name: "/usr/bin/chromium" if name == "chromium" else None,
     )
     assert chrome.find_chrome(platform="linux") == "/usr/bin/chromium"
 
